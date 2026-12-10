@@ -1,25 +1,8 @@
--- Model for Orders table
-
-{{
-    config(
-        materialized='incremental',
-        unique_key='id',
-        incremental_strategy='merge'
-    )
-}}
+-- Model for Customers table
 
 select
     id,
-    user_id,
-    order_date,
-    status
-from {{ source('jaffle_shop', 'orders') }}
+    concat(first_name, ' ', last_name) as name,
+from {{ source('jaffle_shop', 'customers') }}
 
-{% if is_incremental() %}
 
-where order_date >= (
-    select max(order_date)
-    from {{ this }}
-)
-
-{% endif %}
