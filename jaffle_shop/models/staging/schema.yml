@@ -5,19 +5,26 @@ models:
     description: "Staging model for the orders table"
     columns:
       - name: order_id
+        description: "The primary key for this table"
         data_tests:
           - unique
           - not_null
 
       - name: status
+        description: "The status of the order"
         data_tests:
           - accepted_values:
               arguments:
                 values: ['placed', 'shipped', 'completed', 'return_pending', 'returned']
       - name: customer_id
+        description: "The foreign key to the customers table"
         data_tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('stg_customers')
                 field: id
+      - name: order_date
+        description: "The date the order was placed"
+        data_tests:
+          - not_null

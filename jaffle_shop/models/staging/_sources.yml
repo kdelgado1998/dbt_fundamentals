@@ -3,8 +3,12 @@ version: 2
 
 sources:
   - name: jaffle_shop
+    description: "The source data for the jaffle shop"
     database: dbt-tutorial
     schema: jaffle_shop
     tables:
       - name: customers
+        description: "The source data for the customers table"
       - name: orders
+        description: "The source data for the orders table"
+
