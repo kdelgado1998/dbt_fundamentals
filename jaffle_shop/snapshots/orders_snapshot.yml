@@ -1,0 +1,8 @@
+snapshots:
+  - name: orders_snapshot
+    relation: source('jaffle_shop', 'orders')
+    description: "Tracks historical changes in order status"
+    config:
+      unique_key: id
+      strategy: check
+      check_cols: ["status"]

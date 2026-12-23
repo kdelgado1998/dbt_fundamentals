@@ -1,4 +1,4 @@
--- Model for Orders table
+-- Incremental model for orders with a 7-day lookback window.
 
 {{
     config(
@@ -17,9 +17,12 @@ from {{ source('jaffle_shop', 'orders') }}
 
 {% if is_incremental() %}
 
-where order_date >= (
-    select max(order_date)
-    from {{ this }}
-)
+    where order_date >= (
+        select date_sub(
+            coalesce(max(order_date), DATE '1900-01-01'),
+            interval 7 day
+        )
+        from {{ this }}
+    )
 
 {% endif %}
