@@ -1,6 +1,9 @@
--- Model that involves the customers table and calculates the total number of customers.
+-- Customer dimension with a surrogate key.
+-- Grain: one row per customer.
 
 select  
-    id,
-    name
-from {{ ref('customers_sumary') }}
+    {{ generate_surrogate_key('id') }} as customer_key,
+    id as customer_id,
+    name as customer_name
+from {{ ref('stg_customers') }}
+order by customer_id

@@ -5,3 +5,5 @@ select
     count(order_id) as total_orders
 from {{ ref('stg_orders') }}
 group by month_start
+order by month_start
+

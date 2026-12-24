@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Customer dimension with one row per customer"
+    columns:
+      - name: customer_key
+        description: "Generated surrogate key and logical primary key for the customer dimension"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: "Natural key identifying the customer in the source system"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_name
+        description: "Full name of the customer"
+        data_tests:
+          - not_null
