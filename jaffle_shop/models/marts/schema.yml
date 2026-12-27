@@ -20,3 +20,57 @@ models:
         description: "Full name of the customer"
         data_tests:
           - not_null
+          
+
+  - name: dim_date
+    description: "Calendar dimension with one row per calendar day"
+    columns:
+      - name: calendar_date
+        description: "Date records"
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_orders
+    description: "Order fact table with one row per order"
+    columns:
+      - name: order_id
+        description: "Natural key and logical primary key identifying each order"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_key
+        description: "Foreign key referencing the customer dimension"
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+          - not_null
+
+      - name: customer_id
+        description: "Customer identifier from the source system"
+        data_tests:
+          - not_null
+
+      - name: order_date
+        description: "Date on which the order was placed"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: calendar_date
+
+      - name: status
+        description: "Current status of the order"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['placed', 'shipped', 'completed', 'return_pending', 'returned']
+
+      - name: order_count
+        description: "Additive measure with a value of one per order"
+
+      
