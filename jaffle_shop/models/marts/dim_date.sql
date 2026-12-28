@@ -1,6 +1,13 @@
 -- Calendar dimension.
 -- Grain: one row per calendar day.
 
+{{
+    config(
+        tags=['dimension', 'calendar']
+    )
+}}
+
+
 with dates as (
 
     select 
