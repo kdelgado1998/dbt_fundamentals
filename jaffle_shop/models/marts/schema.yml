@@ -31,6 +31,25 @@ models:
           - unique
           - not_null
 
+  - name: fct_orders_partitioned
+    description: "Order partitioned fact table with one row per order"
+    columns:
+      - name: order_id
+        description: "Natural key and logical primary key identifying each order"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_key
+        description: "Foreign key referencing the customer dimension"
+        data_tests:
+          - not_null
+      
+      - name: partition_date
+        description: "record date of partition"
+        data_tests:
+          - not_null
+
   - name: fct_orders
     description: "Order fact table with one row per order"
     columns:
@@ -72,5 +91,7 @@ models:
 
       - name: order_count
         description: "Additive measure with a value of one per order"
+
+
 
       
