@@ -43,4 +43,5 @@ jobs:
           EOF
 
       - name: Validate dbt project
+        working-directory: jaffle_shop
         run: dbt parse
