@@ -1,6 +1,12 @@
 -- Customer dimension with a surrogate key.
 -- Grain: one row per customer.
 
+{{
+    config(
+        tags=['dimension', 'daily']
+    )
+}}
+
 select  
     {{ generate_surrogate_key('id') }} as customer_key,
     id as customer_id,

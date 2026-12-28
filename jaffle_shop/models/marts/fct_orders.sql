@@ -1,6 +1,13 @@
 -- Order fact table.
 -- Grain: one row per order.
 
+
+{{
+    config(
+        tags=['fact', 'daily', 'critical']
+    )
+}}
+
 with orders as(
     select
         order_id,
