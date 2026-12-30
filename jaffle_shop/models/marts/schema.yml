@@ -58,6 +58,20 @@ models:
         data_tests:
           - unique
           - not_null
+      
+      - name: is_completed
+        description: "Indicates whether the order has completed status"
+        data_tests:
+          - not_null
+
+      - name: completed_order_count
+        description: "Additive measure equal to one for completed orders and zero otherwise"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
 
       - name: customer_key
         description: "Foreign key referencing the customer dimension"

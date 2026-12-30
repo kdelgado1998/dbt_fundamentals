@@ -32,7 +32,13 @@ customers as(
     c.customer_key,
     o.order_date,
     o.status,
-    o.order_count
+    o.order_count,
+    coalesce(o.status = 'completed', false) as is_completed,
+
+    case
+        when o.status = 'completed' then o.order_count
+        else 0
+    end as completed_order_count
 
 from orders as o
 left join customers as c
